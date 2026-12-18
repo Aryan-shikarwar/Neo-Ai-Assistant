@@ -20,7 +20,7 @@ def send_whatsapp_message(to: str, msg: str) -> None:
         "from": sender_number,
         "to": to,
         "message_type": "text",
-        "text": msg + "\\n~Neo Assistant",
+        "text": msg + "\n~Neo Assistant",
         "channel": "whatsapp",
     }
 

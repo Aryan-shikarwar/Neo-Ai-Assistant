@@ -1,24 +1,26 @@
-
+import os
 import smtplib
-from email.mime.text import MIMEText
-from email.mime.multipart import MIMEMultipart
+from email.message import EmailMessage
 
-def send_email(to_whom, subject, content):
-    sender_mail = "YOUR_EMAIL"
-    sender_pass = "YOUR_PASS"
-    receiver_mail = to_whom
 
-    try:
-        msg = MIMEMultipart()
-        msg['From'] = sender_mail
-        msg["To"] = receiver_mail
-        msg["Subject"] = subject
-        msg.attach(MIMEText(content, 'plain'))
+def send_email(to_whom: str, subject: str, content: str) -> None:
+    """Send mail using a Gmail app password supplied through environment variables."""
+    sender_mail = os.environ.get("NEO_EMAIL")
+    sender_pass = os.environ.get("NEO_EMAIL_APP_PASSWORD")
+    if not sender_mail or not sender_pass:
+        raise RuntimeError("Set NEO_EMAIL and NEO_EMAIL_APP_PASSWORD before sending email.")
+    if not to_whom or "@" not in to_whom:
+        raise ValueError("A valid recipient email address is required.")
 
-        with smtplib.SMTP('smtp.gmail.com', 587) as server:
-            server.starttls()
-            server.login(sender_mail, sender_pass)
-            server.sendmail(sender_mail, receiver_mail, msg.as_string())
-            print("email sent successfully")
-    except Exception as e:
-        print(f'Error: {e}')
+    msg = EmailMessage()
+    msg["From"] = sender_mail
+    msg["To"] = to_whom
+    msg["Subject"] = subject
+    msg.set_content(content)
+
+    with smtplib.SMTP("smtp.gmail.com", 587, timeout=20) as server:
+        server.ehlo()
+        server.starttls()
+        server.ehlo()
+        server.login(sender_mail, sender_pass)
+        server.send_message(msg)

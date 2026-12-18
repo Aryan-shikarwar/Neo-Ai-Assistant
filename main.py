@@ -1,5 +1,8 @@
 import cv2
 from PIL import Image
+import subprocess
+import speech_recognition as sr
+from head.speak import speak
 
 email_addresses = {
     'myself': 'YOUR_EMAIL',
@@ -14,15 +17,12 @@ def run():
     import pygame
     import pyautogui
     import pywhatkit
-    import speech_recognition as sr
     # from scrapper.bot_scrapper import *
     from datetime import datetime
     from head.listen import take_command
 
     from functions.emailsender import send_email
     from head.listen import take_command
-    from head.speak import speak
-    import subprocess
     from handcontrolling.main import hand_controlling
     sleep_mode = False
 
@@ -174,11 +174,11 @@ def run():
                     speak('What should be the content?')
                     email_prompt = take_command()
                     print(email_prompt)
-                    send_email('91'+receiver, email_prompt)
-                    speak(f'Done sir. message sent successfully to {receiver}')
-                except:
+                    send_whatsapp_message('91' + receiver, email_prompt)
+                    speak(f'Message request submitted for {receiver}')
+                except Exception as error:
+                    print(f'WhatsApp message failed: {error}')
                     speak('Message not sent')
-                    pass
                 
                 
         elif 'identify the object' in query or 'what is this' in query or 'identify' in query:
@@ -254,7 +254,7 @@ def run():
             # sleep_mode = True
 
         else:
-            from gpt4_free import GPT,find_code
+            from gpt4_free import GPT
             # res = GPT(query)
             # speak(res)
 
@@ -274,8 +274,7 @@ def run():
                 sleep_mode = False
             elif 'good bye' in query or 'bye bye' in query or 'goodbye' in query or 'byebye' in query or 'bye' in query:
                 speak('have a good day sir.')
-                sleep_mode = True
-                exit()
+                return
 
 def get_email_address_by_name(name):
     return email_addresses.get(name, None)
@@ -322,5 +321,5 @@ def open_image(file_path='captured_image.jpg'):
     image = Image.open(file_path)
     image.show()
 
-run()
-exit()
+if __name__ == '__main__':
+    run()

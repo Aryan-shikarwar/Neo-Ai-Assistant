@@ -78,7 +78,7 @@ The WhatsApp integration currently targets the Vonage sandbox endpoint; it is no
 python -m compileall -q .
 ```
 
-The project currently has no comprehensive automated behavior test suite. Hardware-dependent flows should be tested manually on the target operating system.
+The CI workflow compiles the Python sources and runs unit tests for missing credentials and invalid integration input. Hardware-dependent flows, speech recognition, camera access, and external provider behavior still require manual testing on the target operating system.
 
 ## Maintainer
 

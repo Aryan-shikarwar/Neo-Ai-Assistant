@@ -260,15 +260,8 @@ def run():
 
             print('user: ' + query)
             response = GPT(query)
-            python_code = find_code(response)
-
-            if python_code:
-                response = response.replace(python_code, '').replace(
-                    'python', '').replace('```', '')
-                speak(response)
-                exec(python_code)
-            else:
-                    speak(response)
+            # LLM output is untrusted. Never execute generated Python code.
+            speak(response)
             # sleep_mode = True
 
         while sleep_mode:

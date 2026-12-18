@@ -1,5 +1,4 @@
 import os
-import requests
 
 
 def send_whatsapp_message(to: str, msg: str) -> None:
@@ -13,6 +12,8 @@ def send_whatsapp_message(to: str, msg: str) -> None:
         )
     if not to or not msg:
         raise ValueError("Recipient phone number and message are required.")
+
+    import requests
 
     url = "https://messages-sandbox.nexmo.com/v1/messages"
     headers = {"Content-Type": "application/json", "Accept": "application/json"}

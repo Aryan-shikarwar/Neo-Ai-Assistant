@@ -52,7 +52,7 @@ The dependency list is a legacy environment snapshot and may contain packages no
 
 ## Optional integrations
 
-Set credentials in your local shell or a private environment file. Never commit secrets.
+Copy `.env.example` to `.env` and fill in the values, or set the variables in your shell. NEO loads `.env` at startup. Never commit secrets.
 
 ```bash
 export NEO_EMAIL="your-address@example.com"

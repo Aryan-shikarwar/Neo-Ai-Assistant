@@ -2,7 +2,10 @@ import cv2
 from PIL import Image
 import subprocess
 import speech_recognition as sr
+from dotenv import load_dotenv
 from head.speak import speak
+
+load_dotenv()
 
 email_addresses = {
     'myself': 'YOUR_EMAIL',

@@ -1,86 +1,85 @@
-# NEO - Voice-Controlled Desktop Assistant
+# NEO — Voice-Controlled Desktop Assistant
 
-NEO is a Python desktop-assistant prototype that combines microphone-based command input, spoken responses, desktop automation, webcam object detection, and gesture-driven scrolling.
+NEO is a Python desktop-assistant prototype that connects voice input, speech output, desktop automation, webcam-based object detection, and gesture-driven scrolling.
 
-## Implemented capabilities
+It is a local desktop application, not a hosted multi-user AI service. Some features are operating-system-specific and require local hardware access.
 
-- **Voice commands:** Captures microphone audio with `SpeechRecognition` and uses Google's speech-recognition service through `recognize_google`.
-- **Spoken responses:** Uses `edge-tts` with the `en-US-ChristopherNeural` voice and `pygame` to play generated audio.
-- **Object detection:** Captures a webcam frame and runs YOLOv3 through OpenCV's DNN module using the repository's `yolov3.cfg`, `yolov3.weights`, and `coco.names` files.
-- **Gesture scrolling:** Reads webcam frames, processes hand coordinates, and maps hand movement to scroll actions through the `mouse` and `keyboard` libraries.
-- **Desktop tasks:** Routes recognized commands to browser, screenshot, email, and messaging actions.
-- **Conversational responses:** The current `gpt4_free.py` uses the third-party `g4f` package with a GPTalk provider. This is not the official OpenAI API and depends on an external, unofficial provider.
+## Capabilities
 
-## Repository structure
+- Voice input through SpeechRecognition.
+- Spoken responses through Edge TTS and pygame.
+- Webcam object detection using OpenCV's DNN module and YOLO assets.
+- Hand-gesture scrolling through webcam input.
+- Desktop shortcuts, screenshots, notes, and browser actions.
+- Optional email and WhatsApp integrations.
+- Conversational responses through the currently configured third-party provider.
 
-```text
-.
-├── main.py                  # Voice-command loop and task routing
-├── run.py                   # Application entry point
-├── head/
-│   ├── listen.py            # Microphone input and speech recognition
-│   └── speak.py             # Edge TTS output and audio playback
-├── handcontrolling/
-│   └── main.py              # Webcam hand-control loop
-├── handprocessing.py        # Hand coordinate processing
-├── scrollprocessing.py      # Gesture-to-scroll mapping
-├── identify.py              # YOLOv3 object detection with OpenCV DNN
-├── gpt4_free.py             # g4f conversational-response wrapper
-├── requirements.txt         # Python dependencies
-└── yolov3.* / coco.names    # Object-detection model assets
-```
+## Technology
+
+Python, OpenCV, Selenium, SpeechRecognition, Edge TTS, pygame, PyAutoGUI, and the libraries listed in `requirements.txt`.
 
 ## Setup
 
-The project uses a webcam and microphone. Some desktop automation commands are Windows-oriented (for example, the note-writing path opens `notepad.exe`).
+Use Python 3.10 or 3.11 in a virtual environment. Camera, microphone, browser, and desktop-automation permissions are required.
 
-1. Install Python and Git.
-2. Clone the repository:
+```bash
+git clone https://github.com/Aryan-shikarwar/Neo-Ai-Assistant.git
+cd Neo-Ai-Assistant
+python -m venv .venv
+```
 
-   ```bash
-   git clone https://github.com/Aryan-shikarwar/Neo-Ai-Assistant.git
-   cd Neo-Ai-Assistant
-   ```
+macOS / Linux:
 
-3. Create and activate a virtual environment:
+```bash
+source .venv/bin/activate
+```
 
-   ```bash
-   python -m venv .venv
-   ```
+Windows PowerShell:
 
-   Windows PowerShell:
+```powershell
+.venv\Scripts\Activate.ps1
+```
 
-   ```powershell
-   .venv\Scripts\Activate.ps1
-   ```
+Install dependencies and launch:
 
-   macOS / Linux:
+```bash
+python -m pip install --upgrade pip
+pip install -r requirements.txt
+python run.py
+```
 
-   ```bash
-   source .venv/bin/activate
-   ```
+The dependency list is a legacy environment snapshot and may contain packages not required by every feature. A smaller, tested dependency lockfile is a follow-up maintenance task.
 
-4. Install the repository's dependencies:
+## Optional integrations
 
-   ```bash
-   pip install -r requirements.txt
-   ```
+Copy `.env.example` to `.env` and fill in the values, or set the variables in your shell. NEO loads `.env` at startup. Never commit secrets.
 
-5. Configure any email or messaging credentials using environment variables before enabling those actions. Do not commit credentials or API keys to Git.
-6. Start the application:
+```bash
+export NEO_EMAIL="your-address@example.com"
+export NEO_EMAIL_APP_PASSWORD="your-gmail-app-password"
+export VONAGE_API_KEY="your-vonage-api-key"
+export VONAGE_API_SECRET="your-vonage-api-secret"
+export VONAGE_WHATSAPP_NUMBER="your-vonage-sandbox-number"
+```
 
-   ```bash
-   python run.py
-   ```
+The WhatsApp integration currently targets the Vonage sandbox endpoint; it is not a claim of production WhatsApp Business approval.
 
-## Important security and maintenance notes
+## Security notes
 
-- **Do not run this prototype on a machine containing sensitive data in its current form.** `main.py` extracts Python code from a conversational response and executes it using `exec()`. Replace this with a strict allowlist of application actions; never execute model-generated code directly.
-- Move email addresses, phone numbers, tokens, and other credentials out of source files and into environment variables. Provide a `.env.example` containing placeholders only.
-- Review and reduce `requirements.txt` to the packages actually imported by the project. The current dependency list is unusually large for the implemented feature set.
-- Add automated tests for command routing, object-detection error handling, and gesture-state transitions.
-- The current README and dependency setup should be treated as a prototype setup, not a validated production installation guide.
+- Model-generated text is treated as untrusted output and is not executed as Python.
+- Email and messaging credentials are loaded from environment variables.
+- Desktop automation can control the local machine. Review commands carefully and do not run this prototype on a machine containing sensitive data.
+- Use only trusted model providers. The current `g4f` integration relies on an unofficial third-party provider and is not the official OpenAI API.
+- The Selenium scraper depends on a third-party web chat interface and may break when that interface changes.
 
-## License
+## Validation
 
-See the repository's license file for the applicable license terms.
+```bash
+python -m compileall -q .
+```
+
+The CI workflow compiles the Python sources and runs unit tests for missing credentials and invalid integration input. Hardware-dependent flows, speech recognition, camera access, and external provider behavior still require manual testing on the target operating system.
+
+## Maintainer
+
+Aryan Kumar — [GitHub](https://github.com/Aryan-shikarwar)

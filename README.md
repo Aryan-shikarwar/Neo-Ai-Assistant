@@ -81,6 +81,10 @@ Do not use this prototype on a machine containing sensitive information without 
 
 Keep credentials and personal information out of source files and Git history.
 
+## Upstream attribution
+
+The MIT license file in this repository retains the copyright notice present in the inherited source. That notice is part of the license and must remain in redistributed copies. This repository is an adaptation; do not remove or replace upstream copyright statements to imply sole authorship.
+
 ## License
 
 See [license.md](./license.md) for the license terms.

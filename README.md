@@ -1,86 +1,86 @@
-# NEO - Voice-Controlled Desktop Assistant
+# NEO — Voice-Controlled Desktop Assistant
 
-NEO is a Python desktop-assistant prototype that combines microphone-based command input, spoken responses, desktop automation, webcam object detection, and gesture-driven scrolling.
+NEO is a Python desktop-assistant prototype that brings together voice input, spoken responses, webcam-based computer vision, hand-gesture scrolling, and a collection of desktop actions.
 
-## Implemented capabilities
+The project is an exploration of how speech, vision, and desktop automation can work together in one application. It is best treated as a learning prototype rather than a finished desktop product.
 
-- **Voice commands:** Captures microphone audio with `SpeechRecognition` and uses Google's speech-recognition service through `recognize_google`.
-- **Spoken responses:** Uses `edge-tts` with the `en-US-ChristopherNeural` voice and `pygame` to play generated audio.
-- **Object detection:** Captures a webcam frame and runs YOLOv3 through OpenCV's DNN module using the repository's `yolov3.cfg`, `yolov3.weights`, and `coco.names` files.
-- **Gesture scrolling:** Reads webcam frames, processes hand coordinates, and maps hand movement to scroll actions through the `mouse` and `keyboard` libraries.
-- **Desktop tasks:** Routes recognized commands to browser, screenshot, email, and messaging actions.
-- **Conversational responses:** The current `gpt4_free.py` uses the third-party `g4f` package with a GPTalk provider. This is not the official OpenAI API and depends on an external, unofficial provider.
+## What is implemented
 
-## Repository structure
+- **Voice input:** Captures microphone audio and converts speech to text with the SpeechRecognition package and Google's speech-recognition service.
+- **Voice output:** Generates spoken responses with Edge TTS and plays them through Pygame.
+- **Object detection:** Uses OpenCV's DNN module with the included YOLOv3 configuration and COCO labels to identify objects in webcam frames.
+- **Hand tracking and scrolling:** Processes webcam input and maps hand movement to scrolling actions.
+- **Desktop actions:** Routes recognised commands to selected browser, screenshot, email, and messaging tasks.
+- **Conversational responses:** The current response wrapper uses the third-party g4f package and a GPTalk provider. It is not the official OpenAI API and may stop working if that provider changes.
+
+## How the code is organised
 
 ```text
 .
-├── main.py                  # Voice-command loop and task routing
-├── run.py                   # Application entry point
+├── main.py              # Voice command loop and task routing
+├── run.py               # Application entry point
 ├── head/
-│   ├── listen.py            # Microphone input and speech recognition
-│   └── speak.py             # Edge TTS output and audio playback
-├── handcontrolling/
-│   └── main.py              # Webcam hand-control loop
-├── handprocessing.py        # Hand coordinate processing
-├── scrollprocessing.py      # Gesture-to-scroll mapping
-├── identify.py              # YOLOv3 object detection with OpenCV DNN
-├── gpt4_free.py             # g4f conversational-response wrapper
-├── requirements.txt         # Python dependencies
-└── yolov3.* / coco.names    # Object-detection model assets
+│   ├── listen.py        # Microphone input and speech recognition
+│   └── speak.py         # Text-to-speech output
+├── handcontrolling/    # Webcam hand-control loop
+├── handprocessing.py   # Hand-coordinate processing
+├── scrollprocessing.py # Gesture-to-scroll mapping
+├── identify.py         # YOLOv3 object detection
+├── gpt4_free.py        # Conversational-response wrapper
+├── requirements.txt    # Python dependencies
+└── yolov3.* / coco.names
+                        # Object-detection model files
 ```
 
-## Setup
+## Requirements
 
-The project uses a webcam and microphone. Some desktop automation commands are Windows-oriented (for example, the note-writing path opens `notepad.exe`).
+- Python
+- A working microphone
+- A webcam for object detection and gesture controls
+- A desktop environment with the required permissions
+- Internet access for services that rely on online speech recognition or provider APIs
 
-1. Install Python and Git.
-2. Clone the repository:
+Some desktop actions are Windows-specific. For example, the note-writing workflow uses notepad.exe; those actions will need adapting before they can run on macOS or Linux.
 
-   ```bash
-   git clone https://github.com/Aryan-shikarwar/Neo-Ai-Assistant.git
-   cd Neo-Ai-Assistant
-   ```
+## Set up
 
-3. Create and activate a virtual environment:
+Clone the repository and create a virtual environment:
 
-   ```bash
-   python -m venv .venv
-   ```
+```bash
+git clone https://github.com/Aryan-shikarwar/Neo-Ai-Assistant.git
+cd Neo-Ai-Assistant
+python -m venv .venv
+```
 
-   Windows PowerShell:
+Activate it:
 
-   ```powershell
-   .venv\Scripts\Activate.ps1
-   ```
+**Windows PowerShell**
 
-   macOS / Linux:
+```powershell
+.venv\Scripts\Activate.ps1
+```
 
-   ```bash
-   source .venv/bin/activate
-   ```
+**macOS / Linux**
 
-4. Install the repository's dependencies:
+```bash
+source .venv/bin/activate
+```
 
-   ```bash
-   pip install -r requirements.txt
-   ```
+Install the dependencies and start the application:
 
-5. Configure any email or messaging credentials using environment variables before enabling those actions. Do not commit credentials or API keys to Git.
-6. Start the application:
+```bash
+pip install -r requirements.txt
+python run.py
+```
 
-   ```bash
-   python run.py
-   ```
+Camera, microphone, browser, and messaging permissions may need to be granted separately by your operating system.
 
-## Important security and maintenance notes
+## Security note
 
-- **Do not run this prototype on a machine containing sensitive data in its current form.** `main.py` extracts Python code from a conversational response and executes it using `exec()`. Replace this with a strict allowlist of application actions; never execute model-generated code directly.
-- Move email addresses, phone numbers, tokens, and other credentials out of source files and into environment variables. Provide a `.env.example` containing placeholders only.
-- Review and reduce `requirements.txt` to the packages actually imported by the project. The current dependency list is unusually large for the implemented feature set.
-- Add automated tests for command routing, object-detection error handling, and gesture-state transitions.
-- The current README and dependency setup should be treated as a prototype setup, not a validated production installation guide.
+Do not use this prototype on a machine containing sensitive information without reviewing and hardening its automation code first. The current command flow includes execution of Python code extracted from a conversational response. Executing model-generated code with exec() is unsafe. Replace that path with a fixed set of explicitly allowed application actions before using the assistant beyond a controlled experiment.
+
+Keep credentials and personal information out of source files and Git history.
 
 ## License
 
-See the repository's license file for the applicable license terms.
+See [license.md](./license.md) for the license terms.

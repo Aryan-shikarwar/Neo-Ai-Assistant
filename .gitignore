@@ -27,3 +27,10 @@ dist/
 Thumbs.db
 .vscode/
 .idea/
+
+# Runtime artifacts and local user data
+*.log
+*.tmp
+screenshot.png
+captured_image.jpg
+note.txt

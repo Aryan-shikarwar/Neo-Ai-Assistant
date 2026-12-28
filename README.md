@@ -11,7 +11,7 @@ The project is an exploration of how speech, vision, and desktop automation can 
 - **Object detection:** Uses OpenCV's DNN module with the included YOLOv3 configuration and COCO labels to identify objects in webcam frames.
 - **Hand tracking and scrolling:** Processes webcam input and maps hand movement to scrolling actions.
 - **Desktop actions:** Routes recognised commands to selected browser, screenshot, email, and messaging tasks.
-- **Conversational responses:** The current response wrapper uses the third-party g4f package and a GPTalk provider. It is not the official OpenAI API and may stop working if that provider changes.
+- **Conversational responses:** The current response wrapper uses the third-party g4f package and a GPTalk provider. It is not the official OpenAI API and may stop working if that provider changes. Responses are treated as untrusted text only; the application does not execute generated Python.
 
 ## How the code is organised
 
@@ -77,7 +77,7 @@ Camera, microphone, browser, and messaging permissions may need to be granted se
 
 ## Security note
 
-Do not use this prototype on a machine containing sensitive information without reviewing and hardening its automation code first. The current command flow includes execution of Python code extracted from a conversational response. Executing model-generated code with exec() is unsafe. Replace that path with a fixed set of explicitly allowed application actions before using the assistant beyond a controlled experiment.
+Do not use this prototype on a machine containing sensitive information without reviewing its automation code first. The conversational flow treats model responses as plain text and does not execute generated code. Desktop automation remains powerful: keep supported actions explicitly allowlisted and require confirmation for destructive or external actions.
 
 Keep credentials and personal information out of source files and Git history.
 
